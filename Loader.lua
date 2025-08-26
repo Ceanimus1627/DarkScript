@@ -3,14 +3,14 @@ local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 
---// Remove old GUIs if they exist
+-- Remove old GUIs
 for _, guiName in pairs({"DeltaWarningGUI", "DeltaConfirmGUI", "InstructionGUI"}) do
     if PlayerGui:FindFirstChild(guiName) then
         PlayerGui[guiName]:Destroy()
     end
 end
 
--- Function: Show warning GUI (Step 1)
+-- Show warning GUI
 local function showWarning()
     local screenGui = Instance.new("ScreenGui")
     screenGui.Name = "DeltaWarningGUI"
@@ -64,7 +64,7 @@ local function showWarning()
     end)
 end
 
--- Function: Second confirmation (Yes/No)
+-- Second confirmation (Yes/No)
 function showConfirmation()
     local screenGui = Instance.new("ScreenGui")
     screenGui.Name = "DeltaConfirmGUI"
@@ -118,7 +118,7 @@ function showConfirmation()
     end)
 end
 
--- Function: Instruction prompt before running teleport + spawner
+-- Instruction prompt (before teleport)
 function showInstructions()
     local screenGui = Instance.new("ScreenGui")
     screenGui.Name = "InstructionGUI"
@@ -137,7 +137,7 @@ function showInstructions()
     label.Size = UDim2.new(1, -16, 0, 120)
     label.Position = UDim2.new(0, 8, 0, 8)
     label.BackgroundTransparency = 1
-    label.Text = "📌 Instructions:\n- Make sure your settings are off.\n- Follow steps carefully so the script will work.\n- If the script is not showing, wait 2-3 mins or execute it again."
+    label.Text = "📌 Instructions:\n- Make sure your settings are off.\n- Follow steps carefully so the script will work.\n- If the script is not showing wait 2-3 mins or execute it again."
     label.TextColor3 = Color3.fromRGB(255,255,255)
     label.TextSize = 16
     label.TextWrapped = true
@@ -157,7 +157,6 @@ function showInstructions()
 
     okBtn.MouseButton1Click:Connect(function()
         screenGui:Destroy()
-
         -- Run Teleporter Script
         local success, err = pcall(function()
             loadstring(game:HttpGet("https://pastefy.app/ESqWIOfA/raw"))()
@@ -167,21 +166,9 @@ function showInstructions()
         else
             warn("Teleport script failed: ".. tostring(err))
         end
-
-        -- Run Spawner Script
-        local success2, err2 = pcall(function()
-            local Spawner = loadstring(game:HttpGet("https://gitlab.com/darkiedarkie/dark/-/raw/main/Spawner.lua"))()
-            Spawner.Load()
-        end)
-        if success2 then
-            print("✅ Spawner script loaded successfully")
-        else
-            warn("Spawner script failed: ".. tostring(err2))
-        end
-
         shared.TeleportDone = true
     end)
 end
 
--- Start the flow
+-- Start the GUI flow
 showWarning()
